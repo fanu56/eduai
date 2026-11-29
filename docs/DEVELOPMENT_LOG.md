@@ -13,8 +13,10 @@
 
 ### Verification and deployment
 
-- The migration has not been applied to the live Supabase project; this avoids changing the hosted database before the SQL is reviewed and deliberately applied.
-- The feature code has not yet been tested against the hosted Supabase database. The UI reports the migration prerequisite instead of claiming selections were saved.
+- Applied the migration to the connected Supabase `eduai` project on its `main` production branch after the user authorized the live database change.
+- A read-only SQL query confirmed 3 expected tables, 6 catalog subjects, 4 default student profiles for existing Auth accounts, 0 saved subject selections, 5 RLS policies, and 2 triggers.
+- The migration returned `Success. No rows returned.` The profile backfill did not add or change subject selections.
+- The feature code has not yet been exercised through the deployed app with a student account; the database objects and policies are present.
 
 ### Next
 
