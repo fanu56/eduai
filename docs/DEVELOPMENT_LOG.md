@@ -1,5 +1,26 @@
 # Development log
 
+## 2026-11-29 — Student subject selection foundation
+
+### Implemented
+
+- Added a PostgreSQL migration for student profiles, the Cambridge O-Level catalog, and per-student subject choices.
+- Added row-level security so students can read the catalog and only their own profile and selections; profile plan tiers are not client-editable.
+- Added a database trigger that enforces the free plan's two-subject limit and serializes concurrent additions for an account.
+- Added authenticated server-side add/remove actions and an interactive subject picker with saved-selection feedback.
+- Existing and newly registered Auth users receive a default free-plan profile row.
+- Kept the catalog browseable but disabled selection until the migration has been applied.
+
+### Verification and deployment
+
+- The migration has not been applied to the live Supabase project; this avoids changing the hosted database before the SQL is reviewed and deliberately applied.
+- The feature code has not yet been tested against the hosted Supabase database. The UI reports the migration prerequisite instead of claiming selections were saved.
+
+### Next
+
+- Apply the reviewed SQL migration to the intended Supabase project and verify two-subject selection, removal, and the server-side cap with authenticated accounts.
+- Add syllabus-backed topics and assessment records after the student-subject model is active.
+
 ## 2026-11-28 — Student dashboard pages
 
 ### Implemented
